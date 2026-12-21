@@ -1,0 +1,320 @@
+{
+  "compatibilityLevel": 1567,
+  "model": {
+    "culture": "vi-VN",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "sourceQueryCulture": "vi-VN",
+    "tables": [
+      {
+        "name": "ChiSo",
+        "columns": [
+          {
+            "name": "kpi",
+            "dataType": "string",
+            "sourceColumn": "kpi",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "population",
+            "dataType": "string",
+            "sourceColumn": "population",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "value",
+            "dataType": "double",
+            "sourceColumn": "value",
+            "summarizeBy": "sum",
+            "formatString": "#,0.00"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "ChiSo",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table(type table [#\"kpi\" = text, #\"population\" = text, #\"value\" = number], {{\"golden_records\", \"Toàn bộ Golden Record\", 19704.0}, {\"multichannel_share\", \"Toàn bộ Golden Record\", 24.7}, {\"analysis_customers\", \"Tập phân tích\", 18078.0}, {\"analysis_net_revenue_bn\", \"Tập phân tích\", 15.72}, {\"analysis_multichannel_share\", \"Tập phân tích\", 25.3}, {\"due_45_60\", \"Tập phân tích\", 1728.0}, {\"risk_121_180\", \"Tập phân tích\", 1431.0}, {\"pseudo_churn_accounts\", \"Tài khoản thuộc tập phân tích\", 2962.0}, {\"review_queue\", \"Cặp chờ duyệt (silver.review_task)\", 678.0}})",
+                "in",
+                "    Source"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Khách hàng hợp nhất",
+            "expression": "FORMAT(CALCULATE(SUM(ChiSo[value]), ChiSo[kpi] = \"golden_records\"), \"#,0\", \"vi-VN\")"
+          },
+          {
+            "name": "Tỷ lệ khách đa kênh",
+            "expression": "FORMAT(CALCULATE(SUM(ChiSo[value]), ChiSo[kpi] = \"multichannel_share\") / 100, \"0.0%\", \"vi-VN\")"
+          },
+          {
+            "name": "Doanh thu thuần 30 tháng",
+            "expression": "FORMAT(CALCULATE(SUM(ChiSo[value]), ChiSo[kpi] = \"analysis_net_revenue_bn\"), \"#,0.00\", \"vi-VN\") & \" tỷ đồng\""
+          },
+          {
+            "name": "Khách đến hạn mua lại",
+            "expression": "FORMAT(CALCULATE(SUM(ChiSo[value]), ChiSo[kpi] = \"due_45_60\"), \"#,0\", \"vi-VN\")"
+          },
+          {
+            "name": "Khách có nguy cơ rời bỏ",
+            "expression": "FORMAT(CALCULATE(SUM(ChiSo[value]), ChiSo[kpi] = \"risk_121_180\"), \"#,0\", \"vi-VN\")"
+          },
+          {
+            "name": "Cảnh báo rời bỏ giả được chặn",
+            "expression": "FORMAT(CALCULATE(SUM(ChiSo[value]), ChiSo[kpi] = \"pseudo_churn_accounts\"), \"#,0\", \"vi-VN\")"
+          },
+          {
+            "name": "Hàng đợi duyệt định danh",
+            "expression": "FORMAT(CALCULATE(SUM(ChiSo[value]), ChiSo[kpi] = \"review_queue\"), \"#,0\", \"vi-VN\")"
+          }
+        ]
+      },
+      {
+        "name": "DoanhThuPKKenh",
+        "columns": [
+          {
+            "name": "Phân khúc",
+            "dataType": "string",
+            "sourceColumn": "Phân khúc",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Kênh",
+            "dataType": "string",
+            "sourceColumn": "Kênh",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Số khách",
+            "dataType": "int64",
+            "sourceColumn": "Số khách",
+            "summarizeBy": "sum",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Doanh thu thuần",
+            "dataType": "double",
+            "sourceColumn": "Doanh thu thuần",
+            "summarizeBy": "sum",
+            "formatString": "#,0.00"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DoanhThuPKKenh",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table(type table [#\"Phân khúc\" = text, #\"Kênh\" = text, #\"Số khách\" = Int64.Type, #\"Doanh thu thuần\" = number], {{\"C1 · Tín đồ đa kênh\", \"Fanpage\", 1264, 1739088000.0}, {\"C1 · Tín đồ đa kênh\", \"Cửa hàng\", 1187, 2595089000.0}, {\"C1 · Tín đồ đa kênh\", \"Shopee\", 1210, 1043590000.0}, {\"C1 · Tín đồ đa kênh\", \"TikTok Shop\", 1096, 1057472000.0}, {\"C2 · Thợ săn ưu đãi trên sàn\", \"Fanpage\", 294, 78693000.0}, {\"C2 · Thợ săn ưu đãi trên sàn\", \"Cửa hàng\", 215, 58700000.0}, {\"C2 · Thợ săn ưu đãi trên sàn\", \"Shopee\", 3661, 908436000.0}, {\"C2 · Thợ săn ưu đãi trên sàn\", \"TikTok Shop\", 1980, 512785000.0}, {\"C3 · Trung thành đơn kênh\", \"Fanpage\", 616, 649739000.0}, {\"C3 · Trung thành đơn kênh\", \"Cửa hàng\", 1644, 2536396000.0}, {\"C3 · Trung thành đơn kênh\", \"Shopee\", 843, 618681000.0}, {\"C3 · Trung thành đơn kênh\", \"TikTok Shop\", 909, 686822000.0}, {\"C4 · Khám phá đa kênh\", \"Fanpage\", 1496, 393856000.0}, {\"C4 · Khám phá đa kênh\", \"Cửa hàng\", 1152, 350951000.0}, {\"C4 · Khám phá đa kênh\", \"Shopee\", 2495, 562208000.0}, {\"C4 · Khám phá đa kênh\", \"TikTok Shop\", 2179, 489424000.0}, {\"C5 · Mua thưa, giá gốc\", \"Fanpage\", 734, 285855000.0}, {\"C5 · Mua thưa, giá gốc\", \"Cửa hàng\", 1469, 639511000.0}, {\"C5 · Mua thưa, giá gốc\", \"Shopee\", 696, 215233000.0}, {\"C5 · Mua thưa, giá gốc\", \"TikTok Shop\", 966, 297865000.0}})",
+                "in",
+                "    Source"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Doanh thu số",
+            "expression": "SUM(DoanhThuPKKenh[Doanh thu thuần]) / 1e9",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "Doanh thu (tỷ đồng)",
+            "expression": "FORMAT(SUM(DoanhThuPKKenh[Doanh thu thuần]) / 1e9, \"#,0.00\", \"vi-VN\")"
+          }
+        ]
+      },
+      {
+        "name": "HoSoPK",
+        "columns": [
+          {
+            "name": "Mã",
+            "dataType": "string",
+            "sourceColumn": "Mã",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Phân khúc",
+            "dataType": "string",
+            "sourceColumn": "Phân khúc",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Số khách",
+            "dataType": "int64",
+            "sourceColumn": "Số khách",
+            "summarizeBy": "sum",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Doanh thu thuần",
+            "dataType": "double",
+            "sourceColumn": "Doanh thu thuần",
+            "summarizeBy": "sum",
+            "formatString": "#,0.00"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "HoSoPK",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table(type table [#\"Mã\" = text, #\"Phân khúc\" = text, #\"Số khách\" = Int64.Type, #\"Doanh thu thuần\" = number], {{\"C1\", \"C1 · Tín đồ đa kênh\", 1551, 6435239000.0}, {\"C2\", \"C2 · Thợ săn ưu đãi trên sàn\", 6076, 1558614000.0}, {\"C3\", \"C3 · Trung thành đơn kênh\", 3844, 4491638000.0}, {\"C4\", \"C4 · Khám phá đa kênh\", 2799, 1796439000.0}, {\"C5\", \"C5 · Mua thưa, giá gốc\", 3808, 1438464000.0}})",
+                "in",
+                "    Source"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "% số khách",
+            "expression": "DIVIDE(SUM(HoSoPK[Số khách]), CALCULATE(SUM(HoSoPK[Số khách]), ALL(HoSoPK)))",
+            "formatString": "0%"
+          },
+          {
+            "name": "% doanh thu thuần",
+            "expression": "DIVIDE(SUM(HoSoPK[Doanh thu thuần]), CALCULATE(SUM(HoSoPK[Doanh thu thuần]), ALL(HoSoPK)))",
+            "formatString": "0%"
+          },
+          {
+            "name": "C1 + C3: tỷ trọng doanh thu",
+            "expression": "FORMAT(DIVIDE(CALCULATE(SUM(HoSoPK[Doanh thu thuần]), HoSoPK[Mã] IN {\"C1\", \"C3\"}), CALCULATE(SUM(HoSoPK[Doanh thu thuần]), ALL(HoSoPK))), \"0.0%\", \"vi-VN\")"
+          }
+        ]
+      },
+      {
+        "name": "HanhDong",
+        "columns": [
+          {
+            "name": "Phân khúc",
+            "dataType": "string",
+            "sourceColumn": "Phân khúc",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Đến hạn",
+            "dataType": "int64",
+            "sourceColumn": "Đến hạn",
+            "summarizeBy": "sum",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Nguy cơ",
+            "dataType": "int64",
+            "sourceColumn": "Nguy cơ",
+            "summarizeBy": "sum",
+            "formatString": "#,0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "HanhDong",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table(type table [#\"Phân khúc\" = text, #\"Đến hạn\" = Int64.Type, #\"Nguy cơ\" = Int64.Type], {{\"C1 · Tín đồ đa kênh\", 124, 20}, {\"C2 · Thợ săn ưu đãi trên sàn\", 590, 619}, {\"C3 · Trung thành đơn kênh\", 435, 273}, {\"C4 · Khám phá đa kênh\", 316, 288}, {\"C5 · Mua thưa, giá gốc\", 263, 231}})",
+                "in",
+                "    Source"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Đến hạn mua lại",
+            "expression": "SUM(HanhDong[Đến hạn])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Nguy cơ rời bỏ",
+            "expression": "SUM(HanhDong[Nguy cơ])",
+            "formatString": "#,0"
+          }
+        ]
+      },
+      {
+        "name": "KichBan",
+        "columns": [
+          {
+            "name": "Mã",
+            "dataType": "string",
+            "sourceColumn": "Mã",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Phân khúc",
+            "dataType": "string",
+            "sourceColumn": "Phân khúc",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Kịch bản",
+            "dataType": "string",
+            "sourceColumn": "Kịch bản",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Kênh thực hiện",
+            "dataType": "string",
+            "sourceColumn": "Kênh thực hiện",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Quy mô",
+            "dataType": "string",
+            "sourceColumn": "Quy mô",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Đủ điều kiện*",
+            "dataType": "string",
+            "sourceColumn": "Đủ điều kiện*",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "KichBan",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table(type table [#\"Mã\" = text, #\"Phân khúc\" = text, #\"Kịch bản\" = text, #\"Kênh thực hiện\" = text, #\"Quy mô\" = text, #\"Đủ điều kiện*\" = text], {{\"K1\", \"C1\", \"Đặc quyền VIP đa kênh\", \"Zalo OA, nhân viên cửa hàng\", \"1.551\", \"967\"}, {\"K2\", \"C3\", \"Kích hoạt kênh thứ hai\", \"Zalo OA, SMS\", \"3.679\", \"1.101\"}, {\"K3\", \"C3\", \"QR đặt trực tuyến lần đầu tại POS\", \"Tại quầy, Zalo OA\", \"1.633\", \"939\"}, {\"K4\", \"C4\", \"Gói combo theo nhu cầu\", \"Zalo OA\", \"2.799\", \"1.127\"}, {\"K5\", \"C2\", \"Voucher người theo dõi gian hàng\", \"Công cụ nội sàn\", \"6.076\", \"251\"}, {\"K6\", \"C5\", \"Nhắc bổ sung sản phẩm\", \"Zalo OA, SMS\", \"2.129\", \"625\"}, {\"K7\", \"Mọi phân khúc\", \"Tái kích hoạt R 181–720 ngày\", \"Zalo OA, SMS\", \"4.399\", \"918\"}})",
+                "in",
+                "    Source"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "annotations": [
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"ChiSo\", \"DoanhThuPKKenh\", \"HoSoPK\", \"HanhDong\", \"KichBan\"]"
+      },
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "0"
+      }
+    ]
+  }
+}

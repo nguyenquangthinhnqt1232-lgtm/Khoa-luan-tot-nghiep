@@ -1,0 +1,24 @@
+{
+  "name": "Kairo",
+  "dataColors": [
+    "#2A78D6",
+    "#EB6834",
+    "#1BAF7A",
+    "#EDA100",
+    "#9AA3AD",
+    "#1D1D1B"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#1D1D1B",
+  "tableAccent": "#2A78D6",
+  "textClasses": {
+    "label": {
+      "fontFace": "Segoe UI",
+      "color": "#4A4945"
+    },
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "color": "#1D1D1B"
+    }
+  }
+}
