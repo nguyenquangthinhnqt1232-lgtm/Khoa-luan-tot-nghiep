@@ -18,7 +18,7 @@ scripts/    run_all.sh  – chạy lại toàn bộ thực nghiệm Python (D1, 
             setup_db.sh – tạo CSDL PostgreSQL và chạy DDL
 results/    Kết quả đã chạy, dùng để đối chiếu với số liệu trong khóa luận
             *.json (D1), d2/, d3/, figures/, dashboard/
-powerbi/    Dự án Power BI (KAIRO_Dashboard.pbip) của Hình 4.1 và Hình 4.2
+powerbi/    Tệp Power BI (KAIRO_Dashboard.pbix) và ảnh của Hình 4.1, Hình 4.2
 ```
 
 Thư mục `data/` không được đưa lên repo vì có thể sinh lại hoàn toàn bằng `scripts/run_all.sh`.
@@ -79,6 +79,6 @@ python src/15_dashboard.py        # tạo dashboard/*.html
 
 ## Dashboard Power BI
 
-Hình 4.1 và Hình 4.2 được dựng bằng Power BI Desktop. Mở tệp `powerbi/KAIRO_Dashboard.pbip`, chọn **Refresh** để nạp dữ liệu. Mô hình gồm năm bảng chứa kết quả truy vấn các VIEW của schema gold; các thẻ KPI tính bằng DAX và định dạng số theo kiểu Việt Nam. Khi triển khai, thay các bảng nạp sẵn bằng kết nối PostgreSQL tới cùng các VIEW.
+Hình 4.1 và Hình 4.2 được dựng bằng Power BI Desktop. Mở tệp `powerbi/KAIRO_Dashboard.pbix` bằng Power BI Desktop (bản miễn phí) để xem hai trang Chiến lược và Tác nghiệp. Mô hình gồm năm bảng chứa kết quả truy vấn các VIEW của schema gold; các thẻ KPI tính bằng DAX và định dạng số theo kiểu Việt Nam. Khi triển khai, thay các bảng nạp sẵn bằng kết nối PostgreSQL tới cùng các VIEW.
 
 `ENC_KEY` và `HMAC_KEY` có giá trị mặc định chỉ dùng cho thực nghiệm. Khi triển khai thật, các khóa này phải được cấp qua biến môi trường và không được lưu trong mã nguồn. Ảnh Hình 4.1 và 4.2 được chụp từ hai trang HTML bằng trình duyệt.
