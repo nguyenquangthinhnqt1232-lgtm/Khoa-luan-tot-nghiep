@@ -1,0 +1,34 @@
+{
+ "POS": {
+  "records": 6480,
+  "dup_records": 319,
+  "orders": 18600,
+  "gmv_billion": 8.77
+ },
+ "FANPAGE": {
+  "records": 5240,
+  "dup_records": 452,
+  "orders": 9400,
+  "gmv_billion": 3.81
+ },
+ "SHOPEE": {
+  "records": 9870,
+  "dup_records": 241,
+  "orders": 18300,
+  "gmv_billion": 4.44
+ },
+ "TIKTOK": {
+  "records": 7910,
+  "dup_records": 247,
+  "orders": 13700,
+  "gmv_billion": 4.01
+ },
+ "TOTAL": {
+  "records": 29500,
+  "orders": 60000,
+  "persons": 18940,
+  "persons_multichannel": 5083,
+  "gmv_billion": 21.03,
+  "aov": 350535
+ }
+}

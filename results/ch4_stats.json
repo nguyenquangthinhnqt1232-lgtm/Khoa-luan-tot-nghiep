@@ -1,0 +1,177 @@
+{
+ "disc_by_seg": [
+  {
+   "cluster": "C1",
+   "disc": 298295000.0,
+   "net": 6435239000.0,
+   "gross": 6793891000.0,
+   "disc_share": 25.2219,
+   "net_share": 40.9356,
+   "disc_rate": 4.3906
+  },
+  {
+   "cluster": "C2",
+   "disc": 360795000.0,
+   "net": 1558614000.0,
+   "gross": 1938287000.0,
+   "disc_share": 30.5065,
+   "net_share": 9.9146,
+   "disc_rate": 18.6141
+  },
+  {
+   "cluster": "C3",
+   "disc": 277602000.0,
+   "net": 4491638000.0,
+   "gross": 4811518000.0,
+   "disc_share": 23.4722,
+   "net_share": 28.572,
+   "disc_rate": 5.7695
+  },
+  {
+   "cluster": "C4",
+   "disc": 224812000.0,
+   "net": 1796439000.0,
+   "gross": 2040283000.0,
+   "disc_share": 19.0087,
+   "net_share": 11.4274,
+   "disc_rate": 11.0187
+  },
+  {
+   "cluster": "C5",
+   "disc": 21178000.0,
+   "net": 1438464000.0,
+   "gross": 1473655000.0,
+   "disc_share": 1.7907,
+   "net_share": 9.1503,
+   "disc_rate": 1.4371
+  }
+ ],
+ "disc_total": 1182682000.0,
+ "disc12": [
+  {
+   "cluster": "C1",
+   "disc": 0.196,
+   "net": 4.452
+  },
+  {
+   "cluster": "C2",
+   "disc": 0.265,
+   "net": 1.146
+  },
+  {
+   "cluster": "C3",
+   "disc": 0.218,
+   "net": 3.47
+  },
+  {
+   "cluster": "C4",
+   "disc": 0.161,
+   "net": 1.323
+  },
+  {
+   "cluster": "C5",
+   "disc": 0.009,
+   "net": 0.856
+  }
+ ],
+ "falsechurn_POS": {
+  "buyers": 5667,
+  "churn_by_channel": 1092,
+  "false": 5
+ },
+ "falsechurn_FANPAGE": {
+  "buyers": 4404,
+  "churn_by_channel": 1686,
+  "false": 712
+ },
+ "falsechurn_SHOPEE": {
+  "buyers": 8905,
+  "churn_by_channel": 3475,
+  "false": 995
+ },
+ "falsechurn_TIKTOK": {
+  "buyers": 7130,
+  "churn_by_channel": 2610,
+  "false": 967
+ },
+ "acct_churn": {
+  "n": 9234,
+  "false": 2962,
+  "false_gid": 1945
+ },
+ "c2_primary": {
+  "SHOPEE": 3613,
+  "TIKTOK": 1955,
+  "FANPAGE": 293,
+  "POS": 215
+ },
+ "c3_primary": {
+  "POS": 1633,
+  "TIKTOK": 874,
+  "SHOPEE": 778,
+  "FANPAGE": 559
+ },
+ "c5_primary": {
+  "POS": 1457,
+  "TIKTOK": 951,
+  "FANPAGE": 723,
+  "SHOPEE": 677
+ },
+ "c5_r180": 2129,
+ "c2_r180": 4213,
+ "sizes": {
+  "K1": 1551,
+  "K2": 3679,
+  "K3": 1633,
+  "K4": 2799,
+  "K5": 6076,
+  "K6": 2129,
+  "K7": 4399,
+  "due_45_60": 1728,
+  "risk_121_180": 1431
+ },
+ "net_seg_channel_bn": {
+  "POS": {
+   "C1": 2.595,
+   "C2": 0.059,
+   "C3": 2.536,
+   "C4": 0.351,
+   "C5": 0.64
+  },
+  "FANPAGE": {
+   "C1": 1.739,
+   "C2": 0.079,
+   "C3": 0.65,
+   "C4": 0.394,
+   "C5": 0.286
+  },
+  "SHOPEE": {
+   "C1": 1.044,
+   "C2": 0.908,
+   "C3": 0.619,
+   "C4": 0.562,
+   "C5": 0.215
+  },
+  "TIKTOK": {
+   "C1": 1.057,
+   "C2": 0.513,
+   "C3": 0.687,
+   "C4": 0.489,
+   "C5": 0.298
+  }
+ },
+ "pos_churn": {
+  "n": 1092,
+  "only_pos_pct": 73.6,
+  "cluster_pct": {
+   "C5": 60.2,
+   "C4": 23.1,
+   "C2": 8.3,
+   "C3": 7.4,
+   "C1": 1.0
+  },
+  "multi_pos": 2420,
+  "multi_pos_return180_pct": 88.1,
+  "median_gap_last_any_vs_pos": 0.0
+ }
+}

@@ -1,0 +1,133 @@
+{
+ "server": "PostgreSQL 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)",
+ "rfmcv_match": {
+  "python_rows": 18078,
+  "sql_rows": 18078,
+  "same_customers": true,
+  "max_abs_diff_R": 0.0,
+  "max_abs_diff_F": 0.0,
+  "max_abs_diff_M": 0.0,
+  "max_abs_diff_C": 2.220446049250313e-16,
+  "max_abs_diff_V": 0.0
+ },
+ "audiences": {
+  "K1": {
+   "sql_total": 1551,
+   "sql_consent": 967,
+   "python_total": 1551,
+   "python_consent": 967
+  },
+  "K2": {
+   "sql_total": 3679,
+   "sql_consent": 1101,
+   "python_total": 3679,
+   "python_consent": 1101
+  },
+  "K3": {
+   "sql_total": 1633,
+   "sql_consent": 939,
+   "python_total": 1633,
+   "python_consent": 939
+  },
+  "K4": {
+   "sql_total": 2799,
+   "sql_consent": 1127,
+   "python_total": 2799,
+   "python_consent": 1127
+  },
+  "K5": {
+   "sql_total": 6076,
+   "sql_consent": 251,
+   "python_total": 6076,
+   "python_consent": 251
+  },
+  "K6": {
+   "sql_total": 2129,
+   "sql_consent": 625,
+   "python_total": 2129,
+   "python_consent": 625
+  },
+  "K7": {
+   "sql_total": 4399,
+   "sql_consent": 918,
+   "python_total": 4399,
+   "python_consent": 918
+  }
+ },
+ "pseudo_churn": {
+  "sql": [
+   9234,
+   2962,
+   1945
+  ],
+  "python": [
+   9234,
+   2962,
+   1945
+  ]
+ },
+ "kpi": {
+  "golden_records": {
+   "population": "Toàn bộ Golden Record",
+   "value": 19704.0
+  },
+  "multichannel_share": {
+   "population": "Toàn bộ Golden Record",
+   "value": 24.7
+  },
+  "analysis_customers": {
+   "population": "Tập phân tích",
+   "value": 18078.0
+  },
+  "analysis_net_revenue_bn": {
+   "population": "Tập phân tích",
+   "value": 15.72
+  },
+  "analysis_multichannel_share": {
+   "population": "Tập phân tích",
+   "value": 25.3
+  },
+  "due_45_60": {
+   "population": "Tập phân tích",
+   "value": 1728.0
+  },
+  "risk_121_180": {
+   "population": "Tập phân tích",
+   "value": 1431.0
+  },
+  "pseudo_churn_accounts": {
+   "population": "Tài khoản thuộc tập phân tích",
+   "value": 2962.0
+  },
+  "review_queue": {
+   "population": "Cặp chờ duyệt (silver.review_task)",
+   "value": 678.0
+  }
+ },
+ "query_ms": {
+  "kpi": 767.1,
+  "segment_channel": 286.9,
+  "audiences": 215.7
+ },
+ "security": {
+  "analyst_select_silver.source_customer": "bị từ chối: ERROR:  permission denied for schema silver",
+  "analyst_select_silver.golden_customer": "bị từ chối: ERROR:  permission denied for schema silver",
+  "analyst_select_gold.v_kpi": "cho phép (9 dòng)",
+  "reviewer_visible_tasks": 339,
+  "total_tasks": 678,
+  "marketing_select_golden": "bị từ chối: ERROR:  permission denied for schema silver",
+  "marketing_export_K1": {
+   "requested": 1551,
+   "returned": 967,
+   "with_phone": 957
+  },
+  "audit_last": [
+   "EXPORT",
+   "gold.fn_export_audience",
+   967,
+   "mai_tiep_thi",
+   "{\"campaign\": \"K1\", \"requested\": 1551}"
+  ],
+  "phone_stored_encrypted_rows": 11328
+ }
+}

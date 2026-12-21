@@ -1,0 +1,298 @@
+{
+ "config": {
+  "prov_match": "strict",
+  "phone_model": "tiered",
+  "phone_floor": true
+ },
+ "review_floor_added": 486,
+ "m_sensitivity": null,
+ "lambda_prior": 3.959276068536653e-05,
+ "n_records": 29500,
+ "blocking": {
+  "full_pairs": 435110250,
+  "candidate_pairs": 297947,
+  "RR": 0.9993152379195848,
+  "pair_completeness": 0.8800973828362751,
+  "per_key": {
+   "B1_tinh+2so_cuoi+ten": 56420,
+   "B2_tinh+ho+ten_ngu_am": 241213,
+   "B3_tinh+so_nha+duong": 16317,
+   "B4_sdt_day_du": 2999,
+   "B5_email": 41
+  },
+  "true_pairs": 18073
+ },
+ "weights": {
+  "name": {
+   "0": {
+    "m": 0.33322,
+    "u": 0.982817,
+    "w": -1.56
+   },
+   "1": {
+    "m": 0.16145,
+    "u": 0.016628,
+    "w": 3.279
+   },
+   "2": {
+    "m": 0.09421,
+    "u": 0.000448,
+    "w": 7.718
+   },
+   "3": {
+    "m": 0.41112,
+    "u": 0.000108,
+    "w": 11.901
+   }
+  },
+  "addr": {
+   "0": {
+    "m": 0.00125,
+    "u": 0.999838,
+    "w": -9.639
+   },
+   "1": {
+    "m": 0.02633,
+    "u": 8.4e-05,
+    "w": 8.285
+   },
+   "2": {
+    "m": 0.97242,
+    "u": 7.8e-05,
+    "w": 13.612
+   }
+  },
+  "phone": {
+   "0": {
+    "m": 0.00034,
+    "u": 0.991261,
+    "w": -11.515
+   },
+   "1": {
+    "m": 0.81578,
+    "u": 0.008731,
+    "w": 6.546
+   },
+   "2": {
+    "m": 0.18388,
+    "u": 8e-06,
+    "w": 14.542
+   }
+  },
+  "email": {
+   "0": {
+    "m": 0.5,
+    "u": 0.999369,
+    "w": -0.999
+   },
+   "1": {
+    "m": 0.5,
+    "u": 0.000631,
+    "w": 9.629
+   }
+  },
+  "prov": {
+   "1": {
+    "m": 1.0,
+    "u": 0.319372,
+    "w": 1.647
+   }
+  }
+ },
+ "decisions": {
+  "NONMATCH": 282851,
+  "MATCH": 14348,
+  "REVIEW": 748
+ },
+ "review_pairs": 748,
+ "review_true_match": 748,
+ "results": [
+  {
+   "method": "BL1 - So khớp tuyệt đối SĐT/Email",
+   "pred_pairs": 3002,
+   "tp": 3002,
+   "fp": 0,
+   "fn": 15071,
+   "precision": 1.0,
+   "recall": 0.1661,
+   "f1": 0.2849,
+   "n_profiles": 26976
+  },
+  {
+   "method": "BL2 - Luật mờ cố định (Rule-based fuzzy)",
+   "pred_pairs": 11116,
+   "tp": 10033,
+   "fp": 1083,
+   "fn": 8040,
+   "precision": 0.9026,
+   "recall": 0.5551,
+   "f1": 0.6875,
+   "n_profiles": 22657
+  },
+  {
+   "method": "Đề xuất - Chỉ gộp tự động (S >= 0,86)",
+   "pred_pairs": 15916,
+   "tp": 15796,
+   "fp": 120,
+   "fn": 2277,
+   "precision": 0.9925,
+   "recall": 0.874,
+   "f1": 0.9295,
+   "n_profiles": 20027
+  },
+  {
+   "method": "Đề xuất - Gộp tự động + duyệt thủ công",
+   "pred_pairs": 16856,
+   "tp": 16731,
+   "fp": 125,
+   "fn": 1342,
+   "precision": 0.9926,
+   "recall": 0.9257,
+   "f1": 0.958,
+   "n_profiles": 19636
+  }
+ ],
+ "results_excl_labeled": null,
+ "profiling": {
+  "FANPAGE": {
+   "records": 5240,
+   "name_no_diacritic": 0.3094,
+   "phone_missing": 0.0281,
+   "phone_masked": 0.0,
+   "email_missing": 1.0,
+   "address_missing": 0.0412,
+   "nfd_encoded": 0.0469,
+   "intra_dup": 0.0863
+  },
+  "POS": {
+   "records": 6480,
+   "name_no_diacritic": 0.4585,
+   "phone_missing": 0.0407,
+   "phone_masked": 0.0,
+   "email_missing": 0.7148,
+   "address_missing": 0.5866,
+   "nfd_encoded": 0.0542,
+   "intra_dup": 0.0492
+  },
+  "SHOPEE": {
+   "records": 9870,
+   "name_no_diacritic": 0.323,
+   "phone_missing": 0.0,
+   "phone_masked": 1.0,
+   "email_missing": 1.0,
+   "address_missing": 0.0,
+   "nfd_encoded": 0.0563,
+   "intra_dup": 0.0244
+  },
+  "TIKTOK": {
+   "records": 7910,
+   "name_no_diacritic": 0.3941,
+   "phone_missing": 0.0,
+   "phone_masked": 1.0,
+   "email_missing": 1.0,
+   "address_missing": 0.0,
+   "nfd_encoded": 0.0455,
+   "intra_dup": 0.0312
+  }
+ },
+ "overall": {
+  "email_missing_all": 0.9374,
+  "address_missing_all": 0.1362
+ },
+ "S_by_class": {
+  "count": {
+   "false": 282041.0,
+   "true": 15906.0
+  },
+  "mean": {
+   "false": 0.0012,
+   "true": 0.9253
+  },
+  "std": {
+   "false": 0.0171,
+   "true": 0.2127
+  },
+  "min": {
+   "false": 0.0,
+   "true": 0.0
+  },
+  "25%": {
+   "false": 0.0,
+   "true": 0.9801
+  },
+  "50%": {
+   "false": 0.0,
+   "true": 0.9993
+  },
+  "75%": {
+   "false": 0.0,
+   "true": 1.0
+  },
+  "max": {
+   "false": 0.9801,
+   "true": 1.0
+  }
+ },
+ "golden_records": 19636,
+ "true_persons": 18940,
+ "multichannel_profiles": 4802,
+ "channel_count_dist": {
+  "1": 14834,
+  "2": 1959,
+  "3": 1867,
+  "4": 976
+ },
+ "pairs_by_channel": [
+  {
+   "pair": "FANPAGE - FANPAGE",
+   "true": 500,
+   "found": 487
+  },
+  {
+   "pair": "FANPAGE - SHOPEE",
+   "true": 2916,
+   "found": 2856
+  },
+  {
+   "pair": "FANPAGE - TIKTOK",
+   "true": 2463,
+   "found": 2386
+  },
+  {
+   "pair": "POS - FANPAGE",
+   "true": 2300,
+   "found": 2254
+  },
+  {
+   "pair": "POS - POS",
+   "true": 325,
+   "found": 313
+  },
+  {
+   "pair": "POS - SHOPEE",
+   "true": 2105,
+   "found": 1680
+  },
+  {
+   "pair": "POS - TIKTOK",
+   "true": 1356,
+   "found": 1179
+  },
+  {
+   "pair": "SHOPEE - SHOPEE",
+   "true": 242,
+   "found": 242
+  },
+  {
+   "pair": "SHOPEE - TIKTOK",
+   "true": 3457,
+   "found": 3422
+  },
+  {
+   "pair": "TIKTOK - TIKTOK",
+   "true": 242,
+   "found": 237
+  }
+ ],
+ "runtime_s": 25
+}

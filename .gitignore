@@ -1,0 +1,10 @@
+# Dữ liệu và hình sinh lại được bằng scripts/run_all.sh (seed cố định)
+/data/
+/data_d2/
+/data_d3/
+/figures/
+/dashboard/
+__pycache__/
+*.pyc
+.venv/
+.env

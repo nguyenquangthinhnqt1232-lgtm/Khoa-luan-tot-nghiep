@@ -1,0 +1,388 @@
+{
+ "config": {
+  "prov_match": "strict",
+  "phone_model": "tiered",
+  "phone_floor": true
+ },
+ "review_floor_added": 453,
+ "m_sensitivity": {
+  "n_true_pairs_used": 17817,
+  "m": {
+   "name=0": {
+    "m_labeled": 0.33322,
+    "m_all_true": 0.37104
+   },
+   "name=1": {
+    "m_labeled": 0.16145,
+    "m_all_true": 0.14757
+   },
+   "name=2": {
+    "m_labeled": 0.09421,
+    "m_all_true": 0.08988
+   },
+   "name=3": {
+    "m_labeled": 0.41112,
+    "m_all_true": 0.39152
+   },
+   "addr=0": {
+    "m_labeled": 0.00125,
+    "m_all_true": 0.0084
+   },
+   "addr=1": {
+    "m_labeled": 0.02633,
+    "m_all_true": 0.0409
+   },
+   "addr=2": {
+    "m_labeled": 0.97242,
+    "m_all_true": 0.95071
+   },
+   "phone=0": {
+    "m_labeled": 0.00034,
+    "m_all_true": 3e-05
+   },
+   "phone=1": {
+    "m_labeled": 0.81578,
+    "m_all_true": 0.8324
+   },
+   "phone=2": {
+    "m_labeled": 0.18388,
+    "m_all_true": 0.16757
+   },
+   "email=0": {
+    "m_labeled": 0.5,
+    "m_all_true": 0.01351
+   },
+   "email=1": {
+    "m_labeled": 0.5,
+    "m_all_true": 0.98649
+   },
+   "prov=1": {
+    "m_labeled": 1.0,
+    "m_all_true": 0.99984
+   }
+  },
+  "auto": {
+   "method": "m tren toan bo cap trung - tu dong",
+   "pred_pairs": 15547,
+   "tp": 15460,
+   "fp": 87,
+   "fn": 2357,
+   "precision": 0.9944,
+   "recall": 0.8677,
+   "f1": 0.9267,
+   "n_profiles": 20076
+  }
+ },
+ "lambda_prior": 3.959276068536653e-05,
+ "n_records": 29500,
+ "blocking": {
+  "full_pairs": 435110250,
+  "candidate_pairs": 315132,
+  "RR": 0.9992757421825847,
+  "pair_completeness": 0.872425211876298,
+  "per_key": {
+   "B1_tinh+2so_cuoi+ten": 56077,
+   "B2_tinh+ho+ten_ngu_am": 258673,
+   "B3_tinh+so_nha+duong": 16139,
+   "B4_sdt_day_du": 2900,
+   "B5_email": 36
+  },
+  "true_pairs": 17817
+ },
+ "weights": {
+  "name": {
+   "0": {
+    "m": 0.33322,
+    "u": 0.982817,
+    "w": -1.56
+   },
+   "1": {
+    "m": 0.16145,
+    "u": 0.016628,
+    "w": 3.279
+   },
+   "2": {
+    "m": 0.09421,
+    "u": 0.000448,
+    "w": 7.718
+   },
+   "3": {
+    "m": 0.41112,
+    "u": 0.000108,
+    "w": 11.901
+   }
+  },
+  "addr": {
+   "0": {
+    "m": 0.00125,
+    "u": 0.999838,
+    "w": -9.639
+   },
+   "1": {
+    "m": 0.02633,
+    "u": 8.4e-05,
+    "w": 8.285
+   },
+   "2": {
+    "m": 0.97242,
+    "u": 7.8e-05,
+    "w": 13.612
+   }
+  },
+  "phone": {
+   "0": {
+    "m": 0.00034,
+    "u": 0.991261,
+    "w": -11.515
+   },
+   "1": {
+    "m": 0.81578,
+    "u": 0.008731,
+    "w": 6.546
+   },
+   "2": {
+    "m": 0.18388,
+    "u": 8e-06,
+    "w": 14.542
+   }
+  },
+  "email": {
+   "0": {
+    "m": 0.5,
+    "u": 0.999369,
+    "w": -0.999
+   },
+   "1": {
+    "m": 0.5,
+    "u": 0.000631,
+    "w": 9.629
+   }
+  },
+  "prov": {
+   "1": {
+    "m": 1.0,
+    "u": 0.319372,
+    "w": 1.647
+   }
+  }
+ },
+ "decisions": {
+  "NONMATCH": 300380,
+  "MATCH": 14074,
+  "REVIEW": 678
+ },
+ "review_pairs": 678,
+ "review_true_match": 673,
+ "results": [
+  {
+   "method": "BL1 - So khớp tuyệt đối SĐT/Email",
+   "pred_pairs": 2901,
+   "tp": 2901,
+   "fp": 0,
+   "fn": 14916,
+   "precision": 1.0,
+   "recall": 0.1628,
+   "f1": 0.28,
+   "n_profiles": 27015
+  },
+  {
+   "method": "BL2 - Luật mờ cố định (Rule-based fuzzy)",
+   "pred_pairs": 10732,
+   "tp": 9650,
+   "fp": 1082,
+   "fn": 8167,
+   "precision": 0.8992,
+   "recall": 0.5416,
+   "f1": 0.676,
+   "n_profiles": 22749
+  },
+  {
+   "method": "Đề xuất - Chỉ gộp tự động (S >= 0,86)",
+   "pred_pairs": 15540,
+   "tp": 15453,
+   "fp": 87,
+   "fn": 2364,
+   "precision": 0.9944,
+   "recall": 0.8673,
+   "f1": 0.9265,
+   "n_profiles": 20079
+  },
+  {
+   "method": "Đề xuất - Gộp tự động + duyệt thủ công",
+   "pred_pairs": 16457,
+   "tp": 16367,
+   "fp": 90,
+   "fn": 1450,
+   "precision": 0.9945,
+   "recall": 0.9186,
+   "f1": 0.9551,
+   "n_profiles": 19704
+  }
+ ],
+ "results_excl_labeled": [
+  {
+   "method": "Đề xuất - Chỉ gộp tự động",
+   "pred_pairs": 14123,
+   "tp": 14036,
+   "fp": 87,
+   "fn": 2281,
+   "precision": 0.9938,
+   "recall": 0.8602,
+   "f1": 0.9222,
+   "n_profiles": 20079
+  },
+  {
+   "method": "Đề xuất - Gộp tự động + duyệt thủ công",
+   "pred_pairs": 14990,
+   "tp": 14900,
+   "fp": 90,
+   "fn": 1417,
+   "precision": 0.994,
+   "recall": 0.9132,
+   "f1": 0.9519,
+   "n_profiles": 19704
+  }
+ ],
+ "profiling": {
+  "FANPAGE": {
+   "records": 5240,
+   "name_no_diacritic": 0.3031,
+   "phone_missing": 0.0261,
+   "phone_masked": 0.0,
+   "email_missing": 1.0,
+   "address_missing": 0.0387,
+   "nfd_encoded": 0.0447,
+   "intra_dup": 0.0813
+  },
+  "POS": {
+   "records": 6480,
+   "name_no_diacritic": 0.46,
+   "phone_missing": 0.0394,
+   "phone_masked": 0.0,
+   "email_missing": 0.7068,
+   "address_missing": 0.6049,
+   "nfd_encoded": 0.0519,
+   "intra_dup": 0.0441
+  },
+  "SHOPEE": {
+   "records": 9870,
+   "name_no_diacritic": 0.3194,
+   "phone_missing": 0.0,
+   "phone_masked": 1.0,
+   "email_missing": 1.0,
+   "address_missing": 0.0,
+   "nfd_encoded": 0.0572,
+   "intra_dup": 0.0189
+  },
+  "TIKTOK": {
+   "records": 7910,
+   "name_no_diacritic": 0.3894,
+   "phone_missing": 0.0,
+   "phone_masked": 1.0,
+   "email_missing": 1.0,
+   "address_missing": 0.0,
+   "nfd_encoded": 0.0411,
+   "intra_dup": 0.026
+  }
+ },
+ "overall": {
+  "email_missing_all": 0.9356,
+  "address_missing_all": 0.1398
+ },
+ "S_by_class": {
+  "count": {
+   "false": 299588.0,
+   "true": 15544.0
+  },
+  "mean": {
+   "false": 0.0011,
+   "true": 0.9266
+  },
+  "std": {
+   "false": 0.0162,
+   "true": 0.2105
+  },
+  "min": {
+   "false": 0.0,
+   "true": 0.0
+  },
+  "25%": {
+   "false": 0.0,
+   "true": 0.9801
+  },
+  "50%": {
+   "false": 0.0,
+   "true": 0.9993
+  },
+  "75%": {
+   "false": 0.0,
+   "true": 1.0
+  },
+  "max": {
+   "false": 0.9801,
+   "true": 1.0
+  }
+ },
+ "golden_records": 19704,
+ "true_persons": 18940,
+ "multichannel_profiles": 4863,
+ "channel_count_dist": {
+  "1": 14841,
+  "2": 2018,
+  "3": 1833,
+  "4": 1012
+ },
+ "pairs_by_channel": [
+  {
+   "pair": "FANPAGE - FANPAGE",
+   "true": 464,
+   "found": 459
+  },
+  {
+   "pair": "FANPAGE - SHOPEE",
+   "true": 2827,
+   "found": 2773
+  },
+  {
+   "pair": "FANPAGE - TIKTOK",
+   "true": 2474,
+   "found": 2402
+  },
+  {
+   "pair": "POS - FANPAGE",
+   "true": 2234,
+   "found": 2199
+  },
+  {
+   "pair": "POS - POS",
+   "true": 297,
+   "found": 286
+  },
+  {
+   "pair": "POS - SHOPEE",
+   "true": 2044,
+   "found": 1619
+  },
+  {
+   "pair": "POS - TIKTOK",
+   "true": 1348,
+   "found": 1176
+  },
+  {
+   "pair": "SHOPEE - SHOPEE",
+   "true": 184,
+   "found": 182
+  },
+  {
+   "pair": "SHOPEE - TIKTOK",
+   "true": 3479,
+   "found": 3431
+  },
+  {
+   "pair": "TIKTOK - TIKTOK",
+   "true": 193,
+   "found": 188
+  }
+ ],
+ "runtime_s": 15
+}

@@ -1,0 +1,45 @@
+{
+ "assumption": {
+  "rates": {
+   "POS": 0.6,
+   "FANPAGE": 0.4,
+   "SHOPEE": 0.0,
+   "TIKTOK": 0.0
+  },
+  "withdraw_rate": 0.05
+ },
+ "records_granted": 5929,
+ "records_withdrawn": 324,
+ "golden_with_consent": 5030,
+ "analysis_with_consent": 4643,
+ "audiences": {
+  "K1": {
+   "total": 1551,
+   "with_consent": 967
+  },
+  "K2": {
+   "total": 3679,
+   "with_consent": 1101
+  },
+  "K3": {
+   "total": 1633,
+   "with_consent": 939
+  },
+  "K4": {
+   "total": 2799,
+   "with_consent": 1127
+  },
+  "K5": {
+   "total": 6076,
+   "with_consent": 251
+  },
+  "K6": {
+   "total": 2129,
+   "with_consent": 625
+  },
+  "K7": {
+   "total": 4399,
+   "with_consent": 918
+  }
+ }
+}
